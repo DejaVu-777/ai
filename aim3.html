@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9e8e4">
+<title>Industrial Safety Engineering — Module 3, Q&amp;A 1–5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#e9e8e4; --panel:#f7f6f3; --ink:#2b2b2b; --dim:#6f6d67;
+    --line:#d3d1ca; --sig:#e8541f;
+    --mono:'Space Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --display:'Space Grotesk','Helvetica Neue',Arial,sans-serif;
+    --body:'Instrument Sans',-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;overflow-wrap:anywhere}
+  .wrap{max-width:820px;margin:0 auto;padding:0 18px}
+  h1,h2,h3{font-family:var(--display);letter-spacing:-.03em;line-height:1.08;margin:0}
+  p{margin:0 0 14px}
+  a{color:var(--ink)}
+
+  .hero{background:var(--panel);border-bottom:1px solid var(--line);padding:34px 0 0}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 18px}
+  .hero h1{font-size:clamp(2.6rem,11vw,4.4rem);font-weight:700;letter-spacing:-.045em}
+  .hero h1 em{font-style:normal;color:var(--sig)}
+  .hero .sub{font-size:17px;color:var(--dim);margin:14px 0 26px;max-width:34ch}
+  .hero-grid{display:grid;gap:1px;background:var(--line);border-top:1px solid var(--line);margin-top:8px}
+  .hero-grid div{background:var(--panel);padding:14px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .hero-grid div b{display:block;font-family:var(--display);font-size:20px;letter-spacing:-.02em;color:var(--ink);text-transform:none;margin-top:4px}
+  @media(min-width:640px){.hero-grid{grid-template-columns:repeat(3,1fr)}}
+
+  .bar{position:sticky;top:0;z-index:20;background:rgba(233,232,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:820px;margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:14px;min-height:56px}
+  .bar .name{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar summary{list-style:none;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);padding:10px 12px;border-radius:2px;min-height:44px;display:flex;align-items:center}
+  .bar summary::-webkit-details-marker{display:none}
+  .bar details[open] summary{background:var(--ink);color:var(--panel)}
+  .toc{position:absolute;left:0;right:0;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 18px 16px}
+  .toc ol{list-style:none;margin:0 auto;padding:0;max-width:820px}
+  .toc li{border-top:1px solid var(--line)}
+  .toc li:first-child{border-top:0}
+  .toc a{display:flex;gap:12px;align-items:baseline;text-decoration:none;padding:12px 0;min-height:44px}
+  .toc span.n{font-family:var(--mono);font-size:11px;color:var(--sig);letter-spacing:.1em}
+
+  main{padding:0 0 40px}
+  .q{padding:44px 0 8px;border-top:1px solid var(--line);scroll-margin-top:70px}
+  .q:first-of-type{border-top:0}
+  .q-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+  .q-num{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--sig);letter-spacing:.1em;padding-top:8px}
+  .q-head h2{font-size:clamp(1.55rem,6.4vw,2.1rem);font-weight:600;flex:1;min-width:0}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}
+  .chip{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);color:var(--dim);padding:6px 9px;border-radius:2px;background:var(--panel)}
+  .chip.hot{border-color:var(--sig);color:var(--sig)}
+  h3{font-size:14px;font-family:var(--mono);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+
+  ol.pts{list-style:none;counter-reset:p;margin:0;padding:0}
+  ol.pts>li{counter-increment:p;position:relative;padding:0 0 0 34px;margin:0 0 16px}
+  ol.pts>li::before{content:counter(p,decimal-leading-zero);position:absolute;left:0;top:2px;font-family:var(--mono);font-size:11px;color:var(--sig);letter-spacing:.04em}
+  ol.pts b,.lead{font-weight:600}
+  ul.plain{margin:0 0 14px;padding-left:20px}
+  ul.plain li{margin-bottom:9px}
+
+  .kw{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 6px;padding:0}
+  .kw li{list-style:none;font-family:var(--mono);font-size:11px;letter-spacing:.04em;background:var(--ink);color:var(--panel);padding:6px 9px;border-radius:2px}
+  .kw li.k{background:var(--sig)}
+
+  .key,.warn{background:var(--panel);border-left:3px solid var(--ink);padding:16px 18px;margin:0 0 20px;border-radius:2px}
+  .warn{border-left-color:var(--sig)}
+  .key .lbl,.warn .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:6px}
+  .warn .lbl{color:var(--sig)}
+  .key p:last-child,.warn p:last-child{margin-bottom:0}
+
+  figure{margin:0 0 22px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 12px 10px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:10px;padding-left:4px}
+
+  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin:0 0 8px;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+  th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+  thead th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:var(--ground)}
+  tbody th{font-weight:600;color:var(--ink)}
+  tr:last-child td,tr:last-child th{border-bottom:0}
+  .swipe{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 22px}
+  @media(min-width:640px){.swipe{display:none}}
+
+  table.mono td,table.mono th{font-family:var(--mono);font-size:13px;padding:10px 12px}
+  table.mono td{text-align:center}
+
+  .ladder{border-left:1px solid var(--line);margin:0 0 20px;padding:0;list-style:none}
+  .ladder li{position:relative;padding:0 0 16px 20px}
+  .ladder li::before{content:"";position:absolute;left:0;top:12px;width:14px;height:1px;background:var(--line)}
+  .ladder .lvl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--sig);display:block}
+  .ladder .role{font-weight:600}
+  .ladder .note{display:block;color:var(--dim);font-size:15px}
+
+  footer{border-top:1px solid var(--line);background:var(--panel);padding:30px 0 44px;margin-top:30px}
+  footer p{font-size:14px;color:var(--dim);margin:0 0 8px}
+  footer .sig{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+
+  @media(prefers-reduced-motion:no-preference){
+    .q{animation:rise .5s ease both}
+    @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Industrial Safety Engineering · Exam Prep</p>
+    <h1>Module&nbsp;3<br><em>Q&amp;A 1–5</em></h1>
+    <p class="sub">Ergonomics, building codes, demolition, confined space, ladders and scaffolds — the five topics this module keeps returning to.</p>
+    <div class="hero-grid">
+      <div>Questions<b>5</b></div>
+      <div>Years analysed<b>2022–2025</b></div>
+      <div>Sure-come topic<b>Ergonomics</b></div>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="bar-in">
+    <span class="name">Module 3 · Q&amp;A 1–5</span>
+    <details>
+      <summary>Contents</summary>
+      <nav class="toc" aria-label="Contents">
+        <ol>
+          <li><a href="#q1"><span class="n">01</span><span>Ergonomics, MSD and cumulative trauma</span></a></li>
+          <li><a href="#q2"><span class="n">02</span><span>National Building Code references</span></a></li>
+          <li><a href="#q3"><span class="n">03</span><span>Demolition safety</span></a></li>
+          <li><a href="#q4"><span class="n">04</span><span>Confined space hazards &amp; precautions</span></a></li>
+          <li><a href="#q5"><span class="n">05</span><span>Ladders and scaffolding</span></a></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="q" id="weights" style="padding-top:38px">
+    <div class="q-head"><span class="q-num">00</span><h2>What the paper keeps asking</h2></div>
+    <p>Marks and years are from the question-paper analysis in your notes. This is the least predictable module in the paper — one topic each year has no precedent at all.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Topic</th><th>Asked in</th><th>Marks</th></tr></thead>
+        <tbody>
+          <tr><td>1. Ergonomics / MSD / CTD</td><td>2022, 2023, 2024, 2025</td><td>6 · 3+7 · 7+3</td></tr>
+          <tr><td>2. National Building Code</td><td>2022, 2023, 2024</td><td>5 · 5 · 8</td></tr>
+          <tr><td>3. Demolition safety</td><td>2022, 2023, 2024</td><td>8 · 3 · 6</td></tr>
+          <tr><td>4. Confined space</td><td>2022, 2025</td><td>9 · 7</td></tr>
+          <tr><td>5. Ladders &amp; scaffolding</td><td>2022, 2023, 2024, 2025</td><td>3 · 9 · 7 · 3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="swipe">Swipe the table →</p>
+    <div class="warn"><span class="lbl">Fair warning</span><p>2025 threw in “underwater works” and “tunnelling” with zero precedent. Lock these five, and keep a generic scenario template ready: scope → hazards → sequence of controls → monitoring → emergency response.</p></div>
+  </section>
+
+  <section class="q" id="q1">
+    <div class="q-head"><span class="q-num">01</span><h2>Ergonomics, MSD and cumulative trauma</h2></div>
+    <div class="meta"><span class="chip hot">4 of 4 years</span><span class="chip">Part A + Part B</span><span class="chip">Most reliable topic</span></div>
+    <p class="lead">Question as asked: “Major ergonomic hazards associated with construction” / “Cumulative Trauma Disorders due to ergonomic issues” / “Describe MSD, causes and remedies” / Part A “why ergonomics is important”.</p>
+
+    <h3>The answer</h3>
+    <ol class="pts">
+      <li><b>Ergonomics.</b> Ergonomics is the science of fitting the task, the tool and the workplace to the human body, instead of forcing the body to fit the job. Its aim is to reduce strain, error and fatigue while keeping productivity.</li>
+      <li><b>Ergonomic hazard.</b> An ergonomic hazard is any condition of work — posture, force, repetition, vibration or manual handling — that puts stress on the musculoskeletal system. It harms slowly, so it is invisible in an accident register but heavy in lost days.</li>
+      <li><b>MSD — musculoskeletal disorder.</b> An MSD is an injury or disorder of muscles, tendons, ligaments, joints, nerves or the spine caused or worsened by work. Typical sites are the lower back, neck, shoulder, elbow, wrist and knee.</li>
+      <li><b>CTD — cumulative trauma disorder.</b> A CTD is an MSD that builds up gradually from repeated micro-trauma over weeks or years, rather than from one event. That is why it is called cumulative — the damage accumulates until it becomes painful and disabling.</li>
+      <li><b>Cause 1 — repetition.</b> The same motion performed hundreds of times a shift, such as tying rebar or laying bricks, inflames the tendon sheath. Frequency matters more than the weight carried.</li>
+      <li><b>Cause 2 — awkward posture.</b> Working with the trunk bent, the arm above the shoulder or the wrist twisted puts the load on the weakest part of the joint. Overhead drilling and concrete finishing are the standard construction examples.</li>
+      <li><b>Cause 3 — force and manual handling.</b> Lifting, carrying and pushing beyond the body's capacity — cement bags, steel bars, formwork panels — is the main source of lower-back injury. The NIOSH lifting equation gives the safe limit for a given posture and reach.</li>
+      <li><b>Cause 4 — vibration and contact stress.</b> Hand-arm vibration from breakers and grinders causes vibration white finger; kneeling on hard surfaces or resting the wrist on an edge causes local contact stress.</li>
+      <li><b>Cause 5 — duration and no recovery.</b> Long shifts, overtime and piece-rate work without micro-breaks do not allow the tissue to recover. Fatigue then changes posture and makes the next injury more likely.</li>
+      <li><b>Common disorders to name.</b> Lower-back pain and disc injury, carpal tunnel syndrome, tendonitis and tenosynovitis, tennis elbow (epicondylitis), rotator cuff injury, neck strain, knee bursitis and hand-arm vibration syndrome.</li>
+      <li><b>Remedies — engineering first.</b> Redesign the workstation and the tool: adjustable height, hoists and vacuum lifters, lighter blocks, long-handled tools, anti-vibration mounts, and keeping material within the power zone.</li>
+      <li><b>Remedies — administrative and personal.</b> Job rotation, rest breaks, two-person lifting, training in correct technique, early reporting of pain, ergonomic assessment with REBA or RULA, and knee pads, gloves and supports as the last line.</li>
+    </ol>
+
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Disorder</th><th>Site</th><th>Usual cause</th></tr></thead>
+        <tbody>
+          <tr><th>Carpal tunnel syndrome</th><td>Wrist, hand</td><td>Repetition + wrist flexion</td></tr>
+          <tr><th>Tendonitis / tenosynovitis</th><td>Tendons of hand and arm</td><td>Repetitive forceful motion</td></tr>
+          <tr><th>Epicondylitis (tennis elbow)</th><td>Elbow</td><td>Repeated gripping and twisting</td></tr>
+          <tr><th>Rotator cuff injury</th><td>Shoulder</td><td>Work above shoulder height</td></tr>
+          <tr><th>Low-back pain / disc injury</th><td>Lumbar spine</td><td>Manual lifting, bending, twisting</td></tr>
+          <tr><th>Hand-arm vibration syndrome</th><td>Fingers, hand</td><td>Pneumatic and vibrating tools</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="swipe">Swipe the table →</p>
+
+    <h3>Keywords to hold</h3>
+    <ul class="kw">
+      <li class="k">fit the job to the worker</li><li class="k">MSD</li><li class="k">CTD · cumulative</li>
+      <li>repetition</li><li>awkward posture</li><li>force · manual handling</li><li>vibration</li>
+      <li>contact stress</li><li>no recovery</li><li>low back · CTS · epicondylitis</li>
+      <li class="k">REBA / RULA</li><li class="k">NIOSH lifting equation</li>
+      <li>hoist · adjust height · rotate</li><li>early reporting</li>
+    </ul>
+    <div class="key"><span class="lbl">Answer order</span><p>Define ergonomics and ergonomic hazard → define MSD and CTD → list the five causes with a construction example each → name the common disorders → remedies in the order engineering, administrative, PPE.</p></div>
+  </section>
+
+  <section class="q" id="q2">
+    <div class="q-head"><span class="q-num">02</span><h2>National Building Code references</h2></div>
+    <div class="meta"><span class="chip hot">3 of 4 years</span><span class="chip">5–8 marks</span><span class="chip">Usually the “b” part</span></div>
+    <p class="lead">Question as asked: “Construction safety provisions in the National Building Code” / “Classification of residential buildings as per NBC” / “Safety and fire protection facilities for a high-rise building as per NBC.”</p>
+
+    <h3>The answer</h3>
+    <ol class="pts">
+      <li><b>What the NBC is.</b> The National Building Code of India is published by the Bureau of Indian Standards as the model code for building design, construction and occupancy. It is not an Act by itself — states and local bodies adopt it through their building bye-laws.</li>
+      <li><b>How it is organised.</b> The code is issued in parts: Part 3 covers development control and general building requirements, Part 4 covers fire and life safety, Part 7 covers construction management, practices and safety. Those three are what a safety paper usually asks about.</li>
+      <li><b>Classification by occupancy.</b> Buildings are grouped as A residential, B educational, C institutional, D assembly, E business, F mercantile, G industrial, H storage, I hazardous and J transport. The group fixes the fire protection, exit and structural requirements.</li>
+      <li><b>Residential sub-groups.</b> Group A is split into A-1 small residential (single dwelling, up to three storeys), A-2 one- or two-family private dwellings, A-3 apartment buildings and flats, A-4 dormitories and hostels, and A-5 hotels and lodging houses.</li>
+      <li><b>High-rise.</b> A building 15 m or more in height, or with more than four storeys, is treated as a high-rise and attracts the full fire-protection package. The height and the occupancy group together decide what is mandatory.</li>
+      <li><b>Construction safety — Part 7.</b> The code requires a site plan and safe access, shoring and strutting of excavations, designed and inspected scaffolding, safe hoists and lifting gear, guarded openings and edges, and a debris-management plan.</li>
+      <li><b>Construction safety — people.</b> It also requires trained and competent supervision, PPE, welfare facilities (drinking water, toilets, rest area, first aid), fire protection during construction, and controls for hot work and demolition.</li>
+      <li><b>Fire protection — structural.</b> Fire-resisting construction with the required fire-resistance rating for walls, columns and floors, compartmentation to limit spread, and protection of openings and shafts.</li>
+      <li><b>Fire protection — means of escape.</b> The required number, width and travel distance to staircases, fire-check doors, refuge areas at defined levels, and emergency lighting with exit signage on the escape route.</li>
+      <li><b>Fire protection — active systems.</b> Wet riser and down-comer, hose reels, automatic sprinklers above the prescribed height, manual call points, automatic detection and alarm, and a dedicated fire-water storage tank.</li>
+      <li><b>Fire protection — access and management.</b> Fire lift, staircase pressurisation and smoke management, perimeter access for fire tenders, and a fire safety plan with trained staff, drills and periodic maintenance of every system.</li>
+      <li><b>Why the examiner likes it.</b> A single topic links design, construction and fire safety, and every answer can be structured as “what the code requires, and why”. Quote the part number — Part 3, 4 or 7 — and the answer reads as informed.</li>
+    </ol>
+
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Group</th><th>Occupancy</th><th>Typical example</th></tr></thead>
+        <tbody>
+          <tr><th>A</th><td>Residential</td><td>Houses, flats, hostels, hotels</td></tr>
+          <tr><th>B</th><td>Educational</td><td>Schools, colleges</td></tr>
+          <tr><th>C</th><td>Institutional</td><td>Hospitals, jails, care homes</td></tr>
+          <tr><th>D</th><td>Assembly</td><td>Theatres, halls, stadia</td></tr>
+          <tr><th>E</th><td>Business</td><td>Offices, banks</td></tr>
+          <tr><th>F</th><td>Mercantile</td><td>Shops, markets</td></tr>
+          <tr><th>G</th><td>Industrial</td><td>Factories, workshops</td></tr>
+          <tr><th>H</th><td>Storage</td><td>Warehouses, godowns</td></tr>
+          <tr><th>I</th><td>Hazardous</td><td>Fuel storage, chemical plant</td></tr>
+          <tr><th>J</th><td>Transport</td><td>Airports, bus and rail terminals</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="swipe">Swipe the table →</p>
+
+    <h3>Keywords to hold</h3>
+    <ul class="kw">
+      <li class="k">BIS · model code</li><li>adopted through bye-laws</li>
+      <li class="k">Part 3 · Part 4 · Part 7</li><li class="k">occupancy A to J</li><li>A-1 to A-5</li>
+      <li class="k">high-rise = 15 m</li><li>fire resistance rating</li><li>compartmentation</li>
+      <li>travel distance · refuge area</li><li>wet riser · sprinkler</li><li>fire lift</li><li>pressurised staircase</li>
+      <li>fire NOC</li>
+    </ul>
+    <div class="warn"><span class="lbl">Marking trap</span><p>Do not try to reproduce the code. Write the part numbers, the occupancy groups and the fire-protection list — three clean lists beat a vague paragraph.</p></div>
+  </section>
+
+  <section class="q" id="q3">
+    <div class="q-head"><span class="q-num">03</span><h2>Demolition safety</h2></div>
+    <div class="meta"><span class="chip hot">3 of 4 years</span><span class="chip">3–8 marks</span><span class="chip">Often a scenario</span></div>
+    <p class="lead">Question as asked: “You are appointed safety manager for the demolition of a 10-storey building — how will you ensure safety?” / “Explain how the safety of workers is ensured during demolition.”</p>
+
+    <h3>The answer</h3>
+    <ol class="pts">
+      <li><b>Why demolition is high risk.</b> The structure is already weakened, the load path is no longer the one it was designed for, and the work is done at height with debris falling. Hidden services, asbestos and adjoining buildings add to it.</li>
+      <li><b>Step 1 — survey before anything moves.</b> A structural engineer surveys the building and its neighbours, the original drawings are studied, and a survey records asbestos, lead paint and other hazardous material. No demolition plan without this survey.</li>
+      <li><b>Step 2 — plan and permission.</b> A written demolition plan and sequence is prepared by a competent person and approved; municipal permission and a contractor licence are obtained, and an explosives licence if blasting is used.</li>
+      <li><b>Step 3 — isolate the services.</b> Electricity, gas, water and drainage are disconnected and the disconnection proved at the point of work. Live services are the most common cause of a sudden collapse or a flash.</li>
+      <li><b>Step 4 — the sequence.</b> Demolition proceeds top-down, storey by storey, never by undercutting. Glass, doors and loose material come out first, and the structure is kept balanced so that no part is left unsupported.</li>
+      <li><b>Step 5 — the method.</b> Manual demolition with hand tools, mechanical demolition with a hydraulic breaker or high-reach excavator, deliberate collapse by wire rope, or explosives by a licensed blaster. The method must match the structure and the neighbours.</li>
+      <li><b>Step 6 — exclusion zone.</b> The area is barricaded and signed, and the zone radius is set from the height of the structure so that falling debris cannot reach anyone. Entry is only through a controlled gate with a watchman.</li>
+      <li><b>Step 7 — control the debris.</b> Debris is lowered through a chute or a hoist — never thrown — and is cleared as it accumulates so the floors are not overloaded. Catch platforms and fans protect the area below.</li>
+      <li><b>Step 8 — protect the workers.</b> Only trained, authorised and medically fit workers are deployed, with helmet, goggles, dust mask or respirator, gloves, safety shoes and a harness for work at height. Water spraying keeps the dust down.</li>
+      <li><b>Step 9 — support what remains.</b> Adjoining structures, party walls and the remaining portion are shored and monitored, and no wall is left standing alone. Temporary support is designed, not improvised.</li>
+      <li><b>Step 10 — supervision and monitoring.</b> A competent supervisor stays on site throughout, work stops in high wind or poor light, and vibration and settlement of neighbours are watched. No demolition at night in an occupied area.</li>
+      <li><b>Step 11 — emergency and close-out.</b> First aid, an ambulance contact and an evacuation plan are ready before work starts, and the site is handed over only after the debris and the structure are made safe.</li>
+    </ol>
+
+    <ul class="ladder">
+      <li><span class="lvl">Scenario skeleton</span><span class="role">Survey → plan → permission</span><span class="note">Structural survey, hazardous material survey, approved method statement</span></li>
+      <li><span class="lvl">2</span><span class="role">Isolate → sequence</span><span class="note">Services proved dead; top-down demolition, no undercutting</span></li>
+      <li><span class="lvl">3</span><span class="role">Exclusion → protection</span><span class="note">Barricade and signage, catch platform, debris chute</span></li>
+      <li><span class="lvl">4</span><span class="role">People → supervision</span><span class="note">Trained crew, full PPE, harness, competent supervisor present</span></li>
+      <li><span class="lvl">5</span><span class="role">Emergency → close-out</span><span class="note">First aid, evacuation, site made safe before handover</span></li>
+    </ul>
+
+    <h3>Keywords to hold</h3>
+    <ul class="kw">
+      <li class="k">structural survey</li><li>asbestos survey</li><li class="k">approved method statement</li>
+      <li class="k">services isolated</li><li class="k">top-down, no undercutting</li>
+      <li>manual · mechanical · explosive</li><li class="k">exclusion zone</li><li>barricade &amp; signage</li>
+      <li class="k">debris chute, never thrown</li><li>catch platform</li><li>shoring of adjoining</li>
+      <li>PPE + harness</li><li>dust suppression</li><li>competent supervisor</li>
+    </ul>
+    <div class="key"><span class="lbl">Scenario answers</span><p>When the question says “you are appointed safety manager”, answer in numbered steps of what you would <i>do</i>, in time order — survey, plan, isolate, sequence, exclude, protect, supervise, close out. A plain list of hazards scores lower than a sequence.</p></div>
+  </section>
+
+  <section class="q" id="q4">
+    <div class="q-head"><span class="q-num">04</span><h2>Confined space hazards &amp; precautions</h2></div>
+    <div class="meta"><span class="chip">2022 · 2025</span><span class="chip">7–9 marks</span><span class="chip">Swing with Module 2</span></div>
+    <p class="lead">Question as asked: “Safety precautions before entering a confined space” / “Confined space hazards and precautions.”</p>
+
+    <h3>The answer</h3>
+    <ol class="pts">
+      <li><b>Definition.</b> A confined space is an enclosed or partially enclosed space with limited entry and exit, not designed for continuous human occupancy, where the atmosphere or the contents can harm an entrant. Tanks, silos, sewers, manholes, boilers, ducts and pits are the usual examples.</li>
+      <li><b>Hazard 1 — oxygen deficiency.</b> Oxygen is displaced by another gas or consumed by rust, fermentation or combustion. Below about 19.5% the entrant becomes confused and collapses without warning, which is why the atmosphere is tested, not judged.</li>
+      <li><b>Hazard 2 — toxic gas.</b> Hydrogen sulphide in sewers, carbon monoxide from engines and solvents in tanks. H2S deadens the sense of smell at higher concentrations, so a worker cannot rely on smell as a warning.</li>
+      <li><b>Hazard 3 — flammable atmosphere.</b> Solvent vapour, methane or fine dust inside the space, with an ignition source such as a tool, a lamp or static. The space is treated as flammable until the reading proves otherwise.</li>
+      <li><b>Hazard 4 — engulfment and drowning.</b> Free-flowing solid in a silo or a sudden rush of water in a sewer can bury the entrant in seconds. Isolation of the material supply is a life-saving step, not a formality.</li>
+      <li><b>Hazard 5 — other.</b> Entrapment by moving parts, electrical equipment inside the space, heat, noise, poor lighting and restricted escape. Each one is listed in the risk assessment for that space.</li>
+      <li><b>Precaution 1 — avoid the entry.</b> The first control is not to enter: clean remotely, inspect with a camera, or do the job from outside. Every entry is a last resort and needs a reason.</li>
+      <li><b>Precaution 2 — permit to work.</b> A confined space entry permit is issued by an authorised person after the checks, and is displayed at the entry point. The permit names the entrants, the attendant, the gas readings and the validity period.</li>
+      <li><b>Precaution 3 — isolate and lock out.</b> All energy and material sources are isolated, locked and tagged; pipes are blanked or disconnected, not merely valved. A closed valve can be opened by someone else.</li>
+      <li><b>Precaution 4 — test the atmosphere.</b> Test before entry and continuously during the work, at the top, middle and bottom, with a calibrated instrument. Accept about 19.5–23.5% oxygen, flammable gas below 10% LEL, and H2S and CO within their exposure limits.</li>
+      <li><b>Precaution 5 — ventilate.</b> Forced ventilation with clean air is run before and during the work. Ventilation does not replace testing, and oxygen must never be used to “sweeten” a space.</li>
+      <li><b>Precaution 6 — the attendant and the rescue plan.</b> A trained standby man stays at the entry with communication, never entering himself, and a rescue plan with tripod, harness, lifeline and BA set is ready before the first man goes in. Most confined-space deaths are would-be rescuers.</li>
+    </ol>
+
+    <div class="scroll">
+      <table class="mono">
+        <thead><tr><th>Parameter</th><th>Safe entry value</th><th>Action if outside</th></tr></thead>
+        <tbody>
+          <tr><th>Oxygen</th><td>19.5 – 23.5 %</td><td>Do not enter; ventilate</td></tr>
+          <tr><th>Flammable gas</th><td>&lt; 10 % LEL</td><td>Purge, re-test</td></tr>
+          <tr><th>H2S</th><td>Within TLV</td><td>BA set only</td></tr>
+          <tr><th>CO</th><td>Within TLV</td><td>Ventilate, re-test</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="swipe">Swipe the table →</p>
+
+    <h3>Keywords to hold</h3>
+    <ul class="kw">
+      <li class="k">limited entry, not for occupancy</li><li class="k">oxygen deficiency</li>
+      <li>H2S · CO</li><li class="k">flammable atmosphere · LEL</li><li>engulfment</li>
+      <li class="k">avoid the entry</li><li class="k">permit to work</li><li class="k">isolate · lock out · blank</li>
+      <li class="k">test before and during</li><li>19.5 – 23.5 % O2</li><li>forced ventilation</li>
+      <li class="k">standby attendant</li><li class="k">tripod · harness · BA set</li><li>rescue plan</li>
+    </ul>
+    <div class="warn"><span class="lbl">Marking trap</span><p>Always write the rescue plan. An answer with every precaution but no rescue arrangement reads as incomplete — and the examiner knows the statistics on untrained rescuers.</p></div>
+  </section>
+
+  <section class="q" id="q5">
+    <div class="q-head"><span class="q-num">05</span><h2>Ladders and scaffolding</h2></div>
+    <div class="meta"><span class="chip hot">Every year</span><span class="chip">3–9 marks</span><span class="chip">Part A + Part B</span></div>
+    <p class="lead">Question as asked: Part A “safety features of ladders” / “Scaffolding safety precautions” / “Distinguish ladders and scaffolds and give safety features.”</p>
+
+    <h3>Ladders — safety features</h3>
+    <ol class="pts">
+      <li><b>Structure.</b> A ladder has two stiles and rungs at not more than 300 mm centres, with a load rating marked on it. Timber, aluminium or FRP — never a metal ladder near live electrical work.</li>
+      <li><b>Footing.</b> Non-slip feet, and on soft ground a firm base or a sole plate. The foot must not be able to slide or sink, because most ladder accidents begin with a slip at the bottom.</li>
+      <li><b>Angle.</b> Set at about 75°, the one-in-four rule — one unit out for every four units up. Too steep and it tips backwards; too shallow and the stiles bow.</li>
+      <li><b>Top.</b> It extends about one metre above the landing so there is a handhold while stepping off, and the top is tied or secured so it cannot move.</li>
+      <li><b>Use.</b> One person at a time, facing the ladder, with three points of contact, and both hands free — tools go in a bag or a belt. Never stand on the top rung or on the bucket of a step ladder.</li>
+      <li><b>Condition.</b> Inspected before use for cracked stiles, loose rungs and worn feet, and stored properly. A damaged ladder is taken out of service, not repaired with wire.</li>
+    </ol>
+
+    <figure>
+      <svg viewBox="0 0 660 230" role="img" aria-label="Ladder set at seventy five degrees with the one in four rule: one unit out for every four units up">
+        <g font-family="'Space Mono',monospace" font-size="10" letter-spacing="0.4">
+          <line x1="80" y1="200" x2="600" y2="200" stroke="#2b2b2b" stroke-width="1.4"/>
+          <line x1="140" y1="200" x2="140" y2="40" stroke="#d3d1ca" stroke-width="1"/>
+          <line x1="140" y1="40" x2="520" y2="40" stroke="#d3d1ca" stroke-width="1"/>
+          <line x1="140" y1="200" x2="235" y2="60" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+          <line x1="182" y1="200" x2="277" y2="60" stroke="#2b2b2b" stroke-width="5" stroke-linecap="round"/>
+          <line x1="182" y1="200" x2="182" y2="200" stroke="#2b2b2b"/>
+          <g stroke="#2b2b2b" stroke-width="2">
+            <line x1="163" y1="175" x2="258" y2="175"/>
+            <line x1="173" y1="145" x2="268" y2="145"/>
+            <line x1="184" y1="115" x2="279" y2="115"/>
+            <line x1="195" y1="85" x2="290" y2="85"/>
+          </g>
+          <path d="M140 200 A 95 95 0 0 1 165 130" fill="none" stroke="#e8541f" stroke-width="1.4"/>
+          <text x="176" y="176" fill="#e8541f">75°</text>
+          <line x1="140" y1="200" x2="235" y2="200" stroke="#e8541f" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="176" y="216" fill="#e8541f" text-anchor="middle">1</text>
+          <line x1="235" y1="200" x2="235" y2="60" stroke="#e8541f" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="248" y="136" fill="#e8541f">4</text>
+          <line x1="300" y1="60" x2="300" y2="20" stroke="#2b2b2b" stroke-width="1.4"/>
+          <text x="312" y="32" fill="#6f6d67">1 m above landing</text>
+          <text x="300" y="188" fill="#6f6d67">tied top and bottom · non-slip feet</text>
+          <text x="140" y="30" fill="#6f6d67">1 : 4 RULE</text>
+        </g>
+      </svg>
+      <figcaption>The one-in-four rule — draw it beside the safety features</figcaption>
+    </figure>
+
+    <h3>Scaffolding — types and precautions</h3>
+    <ol class="pts">
+      <li><b>Types.</b> Putlog scaffold (built into the wall), independent or double scaffold (two rows of standards, tied to the building), mobile tower, cantilever, suspended or swing-stage, trestle and birdcage scaffold for ceilings.</li>
+      <li><b>Components.</b> Standards (verticals), ledgers (horizontals along the face), transoms (across), braces, base plates on sole plates, ties to the structure, boarded working platform, guardrails, toe boards and a ladder access.</li>
+      <li><b>Foundation.</b> Erected on firm, level ground with sole plates under the base plates, and never on loose debris or on a slope. Settlement at the base collapses the whole scaffold.</li>
+      <li><b>Stability.</b> Plumb and level, braced diagonally, and tied to the structure at the specified intervals. A tall untied scaffold is a sail in the wind.</li>
+      <li><b>Platform.</b> Fully boarded with no gap that a tool or a foot can pass through, and a minimum width for the work. Boards are inspected for splits and are never used loose-ended.</li>
+      <li><b>Edge protection.</b> Top guardrail at about 1 m, mid-rail at about 0.5 m, and a toe board of about 150 mm to stop material being kicked off. Netting or sheeting where there is a fall risk.</li>
+      <li><b>Access.</b> A proper ladder or a stair tower inside the scaffold. Climbing up the braces or the outside is a standard unsafe act.</li>
+      <li><b>Load.</b> The safe working load is displayed and respected, and material is not stacked on the platform. Overloading a platform is the quiet cause of most scaffold failures.</li>
+      <li><b>Inspection and tagging.</b> Erected and altered only by trained scaffolders under a competent supervisor, inspected before first use, then at fixed intervals and after weather or damage, with a green or red tag to show the status.</li>
+      <li><b>Below and above.</b> The area below is barricaded against falling material, workers on the scaffold wear a harness where required, and no work continues in high wind or lightning.</li>
+    </ol>
+
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Basis</th><th>Ladder</th><th>Scaffold</th></tr></thead>
+        <tbody>
+          <tr><th>Purpose</th><td>Access, short work</td><td>Working platform at height</td></tr>
+          <tr><th>Work possible</th><td>Both hands needed for work — limited</td><td>Two hands free, tools and material</td></tr>
+          <tr><th>Duration</th><td>Short, occasional</td><td>Long, sustained work</td></tr>
+          <tr><th>Load</th><td>One person and light tools</td><td>Persons plus material, rated load</td></tr>
+          <tr><th>Erection</th><td>Ready-made, just placed</td><td>Built by trained scaffolders</td></tr>
+          <tr><th>Key checks</th><td>Angle, footing, tying, condition</td><td>Foundation, ties, bracing, guardrail, tag</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="swipe">Swipe the table →</p>
+
+    <h3>Keywords to hold</h3>
+    <ul class="kw">
+      <li class="k">300 mm rung spacing</li><li class="k">75° · 1 : 4 rule</li><li>1 m above landing</li>
+      <li>non-slip feet</li><li>three-point contact</li><li>tied top and bottom</li>
+      <li class="k">putlog · independent · mobile · suspended</li><li>standards · ledgers · transoms</li>
+      <li>base plate · sole plate</li><li class="k">ties to structure</li><li>braces</li>
+      <li class="k">guardrail 1 m · mid-rail 0.5 m · toe board 150 mm</li><li>SWL displayed</li><li>green / red tag</li>
+    </ul>
+    <div class="key"><span class="lbl">Answer order</span><p>Ladder: features → angle → tying → use. Scaffold: types → components → precautions. If the question says “distinguish”, draw the comparison table first and keep the precautions after it.</p></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="sig">Source</p>
+    <p>Industrial Safety Engineering — Module III question-by-question history (2022–2025) as listed in your notes. Answers set in the same style: 10–12 bullet points, 2–3 sentences each, keywords kept separate.</p>
+    <p class="sig" style="margin-top:18px">Made 30 November 2026 · Retro Notes</p>
+  </div>
+</footer>
+
+</body>
+</html>

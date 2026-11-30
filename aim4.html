@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9e8e4">
+<title>Industrial Safety Engineering — Module 4, Q&amp;A 1–5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#e9e8e4; --panel:#f7f6f3; --ink:#2b2b2b; --dim:#6f6d67;
+    --line:#d3d1ca; --sig:#e8541f;
+    --mono:'Space Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --display:'Space Grotesk','Helvetica Neue',Arial,sans-serif;
+    --body:'Instrument Sans',-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;overflow-wrap:anywhere}
+  .wrap{max-width:820px;margin:0 auto;padding:0 18px}
+  h1,h2,h3{font-family:var(--display);letter-spacing:-.03em;line-height:1.08;margin:0}
+  p{margin:0 0 14px}
+  a{color:var(--ink)}
+
+  .hero{background:var(--panel);border-bottom:1px solid var(--line);padding:34px 0 0}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 18px}
+  .hero h1{font-size:clamp(2.6rem,11vw,4.4rem);font-weight:700;letter-spacing:-.045em}
+  .hero h1 em{font-style:normal;color:var(--sig)}
+  .hero .sub{font-size:17px;color:var(--dim);margin:14px 0 26px;max-width:34ch}
+  .hero-grid{display:grid;gap:1px;background:var(--line);border-top:1px solid var(--line);margin-top:8px}
+  .hero-grid div{background:var(--panel);padding:14px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .hero-grid div b{display:block;font-family:var(--display);font-size:20px;letter-spacing:-.02em;color:var(--ink);text-transform:none;margin-top:4px}
+  @media(min-width:640px){.hero-grid{grid-template-columns:repeat(3,1fr)}}
+
+  .bar{position:sticky;top:0;z-index:20;background:rgba(233,232,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:820px;margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:14px;min-height:56px}
+  .bar .name{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar summary{list-style:none;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink);padding:10px 12px;border-radius:2px;min-height:44px;display:flex;align-items:center}
+  .bar summary::-webkit-details-marker{display:none}
+  .bar details[open] summary{background:var(--ink);color:var(--panel)}
+  .toc{position:absolute;left:0;right:0;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 18px 16px}
+  .toc ol{list-style:none;margin:0 auto;padding:0;max-width:820px}
+  .toc li{border-top:1px solid var(--line)}
+  .toc li:first-child{border-top:0}
+  .toc a{display:flex;gap:12px;align-items:baseline;text-decoration:none;padding:12px 0;min-height:44px}
+  .toc span.n{font-family:var(--mono);font-size:11px;color:var(--sig);letter-spacing:.1em}
+
+  main{padding:0 0 40px}
+  .q{padding:44px 0 8px;border-top:1px solid var(--line);scroll-margin-top:70px}
+  .q:first-of-type{border-top:0}
+  .q-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+  .q-num{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--sig);letter-spacing:.1em;padding-top:8px}
+  .q-head h2{font-size:clamp(1.55rem,6.4vw,2.1rem);font-weight:600;flex:1;min-width:0}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}
+  .chip{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);color:var(--dim);padding:6px 9px;border-radius:2px;background:var(--panel)}
+  .chip.hot{border-color:var(--sig);color:var(--sig)}
+  h3{font-size:14px;font-family:var(--mono);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+
+  ol.pts{list-style:none;counter-reset:p;margin:0;padding:0}
+  ol.pts>li{counter-increment:p;position:relative;padding:0 0 0 34px;margin:0 0 16px}
+  ol.pts>li::before{content:counter(p,decimal-leading-zero);position:absolute;left:0;top:2px;font-family:var(--mono);font-size:11px;color:var(--sig);letter-spacing:.04em}
+  ol.pts b,.lead{font-weight:600}
+  ul.plain{margin:0 0 14px;padding-left:20px}
+  ul.plain li{margin-bottom:9px}
+
+  .kw{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 6px;padding:0}
+  .kw li{list-style:none;font-family:var(--mono);font-size:11px;letter-spacing:.04em;background:var(--ink);color:var(--panel);padding:6px 9px;border-radius:2px}
+  .kw li.k{background:var(--sig)}
+
+  .key,.warn{background:var(--panel);border-left:3px solid var(--ink);padding:16px 18px;margin:0 0 20px;border-radius:2px}
+  .warn{border-left-color:var(--sig)}
+  .key .lbl,.warn .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:6px}
+  .warn .lbl{color:var(--sig)}
+  .key p:last-child,.warn p:last-child{margin-bottom:0}
+
+  figure{margin:0 0 22px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 12px 10px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:10px;padding-left:4px}
+
+  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin:0 0 8px;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+  th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+  thead th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:var(--ground)}
+  tbody th{font-weight:600;color:var(--ink)}
+  tr:last-child td,tr:last-child th{border-bottom:0}
+  .swipe{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 22px}
+  @media(min-width:640px){.swipe{display:none}}
+
+  table.mono td,table.mono th{font-family:var(--mono);font-size:13px;padding:10px 12px}
+
+  .ladder{border-left:1px solid var(--line);margin:0 0 20px;padding:0;list-style:none}
+  .ladder li{position:relative;padding:0 0 16px 20px}
+  .ladder li::before{content:"";position:absolute;left:0;top:12px;width:14px;height:1px;background:var(--line)}
+  .ladder .lvl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--sig);display:block}
+  .ladder .role{font-weight:600}
+  .ladder .note{display:block;color:var(--dim);font-size:15px}
+
+  footer{border-top:1px solid var(--line);background:var(--panel);padding:30px 0 44px;margin-top:30px}
+  footer p{font-size:14px;color:var(--dim);margin:0 0 8px}
+  footer .sig{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+
+  @media(prefers-reduced-motion:no-preference){
+    .q{animation:rise .5s ease both}
+    @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Industrial Safety Engineering · Exam Prep</p>
+    <h1>Module&nbsp;4<br><em>Q&amp;A 1–5</em></h1>
+    <p class="sub">Manual handling, welding, machine guarding, grinding and wire rope — the module that rewards exact names.</p>
+    <div class="hero-grid">
+      <div>Questions<b>5</b></div>
+      <div>Years analysed<b>2022–2025</b></div>
+      <div>Safest topic<b>Manual handling</b></div>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="bar-in">
+    <span class="name">Module 4 · Q&amp;A 1–5</span>
+    <details>
+      <summary>Contents</summary>
+      <nav class="toc" aria-label="Contents">
+        <ol>
+          <li><a href="#q1"><span class="n">01</span><span>Manual material handling</span></a></li>
+          <li><a href="#q2"><span class="n">02</span><span>Welding safety — gas and arc</span></a></li>
+          <li><a href="#q3"><span class="n">03</span><span>Machine guarding</span></a></li>
+          <li><a href="#q4"><span class="n">04</span><span>Grinding hazards</span></a></li>
+          <li><a href="#q5"><span class="n">05</span><span>Wire rope defects</span></a></li>
+        </ol>
+      </nav>
+    </details>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="q" id="weights" style="padding-top:38px">
+    <div class="q-head"><span class="q-num">00</span><h2>What the paper keeps asking</h2></div>
+    <p>Marks and years are from the question-paper analysis in your notes.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Topic</th><th>Asked in</th><th>Marks</th></tr></thead>
+        <tbody>
+          <tr><td>1. Manual material handling</td><td>2022, 2023, 2024, 2025</td><td>3 + 6 every year</td></tr>
+          <tr><td>2. Welding safety</td><td>2022, 2023, 2024, 2025</td><td>8 · 8 · 8 · 10 + 3</td></tr>
+          <tr><td>3. Machine guarding</td><td>2022, 2024, 2025</td><td>8 · 14 · 4</td></tr>
+          <tr><td>4. Grinding hazards</td><td>2022, 2025</td><td>6 · inside the 10</td></tr>
+          <tr><td>5. Wire rope defects</td><td>2022, 2025</td><td>3 · 14</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="swipe">Swipe the table →</p>
+    <div class="warn"><span class="lbl">Sleeper topic</span><p>Wire rope went from a 3-mark Part A filler in 2022 to a full 14-mark question in 2025 — “illustrate the seven defects”. Learn the seven by name, not vaguely. The same could happen again.</p></div>
+  </section>
+
+  <section class="q" id="q1">
+    <div class="q-head"><span class="q-num">01</span><h2>Manual material handling</h2></div>
+    <div class="meta"><span class="chip hot">Part A every year</span><span class="chip">Part B 3 of 4</span><span class="chip">Safest topic</span></div>
+    <p class="lead">Question as asked: Part A “hazards of manual material handling” / Part B “handling capacity assessment” / “manual vs mechanised handling” / “four key areas of manual handling”.</p>
+
+    <h3>The answer</h3>
+    <ol class="pts">
+      <li><b>Definition.</b> Manual material handling is any human activity of lifting, lowering, carrying, pushing, pulling, holding or throwing a load by hand or with bodily force. It is the most common cause of lost-time injury in industry.</li>
+      <li><b>Hazard — the load itself.</b> Weight, size, shape, grip and stability decide the strain. An awkward load that cannot be held close to the body multiplies the force on the spine even when it is light.</li>
+      <li><b>Hazard — the posture.</b> Bending, twisting, reaching and lifting above the shoulder all load the spine in its weakest direction. Lifting with a bent back and straight legs is the classic cause of a disc injury.</li>
+      <li><b>Hazard — repetition and duration.</b> Repeated lifts without recovery, or a long shift of carrying, produce cumulative trauma even when each lift is within limits. Fatigue then spoils the technique.</li>
+      <li><b>Hazard — the environment.</b> Slippery floors, stairs, poor lighting, confined space and uneven ground turn a safe lift into a fall. The route matters as much as the weight.</li>
+      <li><b>Hazard — the person.</b> Age, fitness, medical history, training and clothing decide the individual's capacity. Two workers of the same age may safely lift very different loads.</li>
+      <li><b>Hazard — the outcome.</b> Lower-back injury and disc prolapse, sprains and strains, hernia, dropped-load injury to the feet, cuts from sharp edges, and hand-arm injuries from gripping.</li>
+      <li><b>Handling capacity assessment.</b> Capacity is judged on three bases: biomechanical (force on the spine and joints), physiological (oxygen consumption and heart rate) and psychophysical (what the worker himself judges he can handle).</li>
+      <li><b>The lifting equation.</b> The NIOSH lifting equation gives a Recommended Weight Limit from the load constant multiplied by factors for horizontal distance, height, vertical travel, asymmetry, frequency and grip quality. Dividing the actual weight by it gives the Lifting Index — above 1.0 the lift is unsafe.</li>
+      <li><b>The four key areas.</b> Any manual handling assessment covers the <i>task</i>, the <i>load</i>, the <i>working environment</i> and the <i>individual capability</i>. That four-part frame answers the “four key areas” question directly.</li>
+      <li><b>Manual vs mechanised.</b> Mechanised handling with a hoist, conveyor, pallet truck or vacuum lifter removes the load from the body, at the cost of capital, space and maintenance. Manual handling is flexible and cheap, but the injury cost is carried by the worker and the insurer.</li>
+      <li><b>Controls in order.</b> Eliminate the lift by redesigning the process, then mechanise, then reduce the weight and improve the layout, then train and rotate, and finally use PPE such as gloves and safety shoes.</li>
+    </ol>
+
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Basis</th><th>Manual handling</th><th>Mechanised handling</th></tr></thead>
+        <tbody>
+          <tr><th>Source of power</th><td>Human body</td><td>Hoist, conveyor, truck, robot</td></tr>
+          <tr><th>Load limit</th><td>Limited by the person</td><td>Very high</td></tr>
+          <tr><th>Injury risk</th><td>High — back and strain injuries</td><td>Low for the body, new machine hazards</td></tr>
+          <tr><th>Flexibility</th><td>High — any place, any load</td><td>Fixed route or reach</td></tr>
+          <tr><th>Cost</th><td>Low capital, high compensation</td><td>High capital, low injury cost</td></tr>
+          <tr><th>Speed</th><td>Slower, varies with fatigue</td><td>Faster and consistent</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="swipe">Swipe the table →</p>
+
+    <h3>Keywords to hold</h3>
+    <ul class="kw">
+      <li class="k">lifting · carrying · pushing · pulling</li><li class="k">load · posture · repetition · environment · person</li>
+      <li class="k">four key areas: task, load, environment, individual</li>
+      <li class="k">NIOSH lifting equation</li><li>RWL</li><li class="k">Lifting Index &gt; 1.0</li>
+      <li>biomechanical · physiological · psychophysical</li>
+      <li>disc prolapse</li><li class="k">eliminate → mechanise → reduce → train → PPE</li>
+      <li>hoist · conveyor · pallet truck</li>
+    </ul>
+    <div class="key"><span class="lbl">Answer order</span><p>Define handling → hazards in five groups → capacity assessment (three bases + NIOSH) → four key areas → manual vs mechanised table → controls in hierarchy order.</p></div>
+  </section>
+
+  <section class="q" id="q2">
+    <div class="q-head"><span class="q-num">02</span><h2>Welding safety — gas and arc</h2></div>
+    <div class="meta"><span class="chip hot">Every year, Part B</span><span class="chip">8–10 marks</span><span class="chip">Type alternates</span></div>
+    <p class="lead">Question as asked: “Gas welding safety issues” / “Arc welding safety practices” / “Arc welding — hazards and protection” / “Grinding and gas welding safety issues”.</p>
+
+    <h3>Hazards — common to both</h3>
+    <ol class="pts">
+      <li><b>Fire and explosion.</b> Sparks and slag travel several metres and ignite combustible material, solvent vapour or dust. A hot-work permit, a cleared area, a fire watch and an extinguisher are the standard controls.</li>
+      <li><b>Fumes and gases.</b> Welding fume contains metal oxides and can cause metal-fume fever; stainless steel adds chromium and nickel, and galvanised steel gives zinc oxide. Local exhaust ventilation at the arc is the control, not a general fan.</li>
+      <li><b>Radiation.</b> The arc gives ultraviolet and infrared radiation — ultraviolet causes arc eye and skin burn, infrared causes heat cataract. Screens, curtains and the correct filter shade protect the welder and everyone nearby.</li>
+      <li><b>Burns and heat.</b> Spatter, hot work pieces, slag and the torch itself. Leather gloves, apron, sleeves, leggings and safety shoes are the barrier; the workpiece is marked as hot.</li>
+      <li><b>PPE.</b> Welding helmet with the correct shade, clear goggles under it for chipping, leather gauntlets, apron, arm guards, safety shoes — and a respirator where ventilation is not enough.</li>
+    </ol>
+
+    <h3>Gas welding — specific hazards</h3>
+    <ol class="pts">
+      <li><b>Cylinder handling.</b> Acetylene and oxygen cylinders are stored upright, secured, away from heat and with valve caps on when moved. Oxygen must never meet oil or grease, which ignite on contact.</li>
+      <li><b>Backfire and flashback.</b> A backfire is a pop as the flame returns to the tip; a flashback travels back into the hose and the cylinder. Flashback arrestors at both the torch and the regulator, plus a non-return valve, are the protection.</li>
+      <li><b>Hose and regulator discipline.</b> Hoses are colour-coded (oxygen black or green, acetylene red), checked for leaks, and never repaired with tape. Regulators are set by the correct procedure and the system is leak-tested with soap solution, never with a flame.</li>
+      <li><b>Acetylene limits.</b> Free acetylene is unstable above about 1 bar gauge, so it is never drawn above that pressure. Cylinders are kept upright and never laid down for use.</li>
+    </ol>
+
+    <h3>Arc welding — specific hazards</h3>
+    <ol class="pts">
+      <li><b>Electric shock.</b> The open-circuit voltage of the set, damp clothing, sweat, a bare floor and a damaged electrode holder all raise the risk. The set is earthed, cables and holders are insulated and inspected, and the welder stands on dry insulation.</li>
+      <li><b>Arc eye and skin burn.</b> Ultraviolet from the arc burns the cornea within hours and burns exposed skin like sunburn. Screens around the bay protect passers-by as much as the welder.</li>
+      <li><b>Confined space welding.</b> Welding inside a tank adds fume build-up, oxygen displacement by shielding gas and shock risk in a damp space. It needs a confined-space permit, forced ventilation and a standby man outside.</li>
+    </ol>
+
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Basis</th><th>Gas welding</th><th>Arc welding</th></tr></thead>
+        <tbody>
+          <tr><th>Energy source</th><td>Flame — oxygen + fuel gas</td><td>Electric arc</td></tr>
+          <tr><th>Main hazards</th><td>Fire, explosion, flashback, cylinder handling</td><td>Shock, arc eye, fume</td></tr>
+          <tr><th>Radiation</th><td>Visible and infrared heat</td><td>Strong ultraviolet and infrared</td></tr>
+          <tr><th>Key device</th><td>Flashback arrestor, non-return valve</td><td>Earthing, insulated holder, screen</td></tr>
+          <tr><th>Eye protection</th><td>Goggles with filter</td><td>Helmet with filter shade</td></tr>
+          <tr><th>Shared controls</th><td>Ventilation, PPE, fire watch, hot-work permit</td><td>Ventilation, PPE, fire watch, hot-work permit</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="swipe">Swipe the table →</p>
+
+    <h3>Keywords to hold</h3>
+    <ul class="kw">
+      <li class="k">hot-work permit</li><li class="k">fire watch</li><li>fume · LEV</li><li class="k">metal-fume fever</li>
+      <li class="k">UV → arc eye</li><li>IR → heat cataract</li><li>filter shade</li>
+      <li class="k">flashback arrestor</li><li>non-return valve</li><li>oxygen + oil = fire</li>
+      <li>acetylene ≤ 1 bar</li><li>cylinder upright &amp; secured</li>
+      <li class="k">earthing · insulated holder</li><li>screens &amp; curtains</li><li>confined-space permit</li>
+    </ul>
+    <div class="warn"><span class="lbl">Marking trap</span><p>The question names the type — gas or arc. Write the shared hazards briefly, then spend your marks on the type-specific hazards and their controls. An answer that ignores the type reads as memorised, not applied.</p></div>
+  </section>
+
+  <section class="q" id="q3">
+    <div class="q-head"><span class="q-num">03</span><h2>Machine guarding</h2></div>
+    <div class="meta"><span class="chip hot">Up to 14 marks</span><span class="chip">2022 · 2024 · 2025</span><span class="chip">Sketch expected</span></div>
+    <p class="lead">Question as asked: “Types of safety guards with sketches” / “Types of machine-guarding devices and their suitability” (14) / “Principles of machine guarding”.</p>
+
+    <h3>Principles of guarding</h3>
+    <ol class="pts">
+      <li><b>Guard every hazard.</b> All moving parts — belts, pulleys, gears, chains, shafts, cutting edges, nip points — are guarded, and so is the point of operation where the work meets the tool.</li>
+      <li><b>A guard must not be removable by hand.</b> It is fixed with fasteners that need a tool, so it cannot be taken off for convenience and left off.</li>
+      <li><b>Prevent access, not just contact.</b> The guard keeps hands, fingers, clothing and tools away from the danger zone, and it should also stop fragments flying out.</li>
+      <li><b>No new hazard.</b> The guard must not create a pinch point, a sharp edge, a trap, or a place where material can pile up and jam the machine.</li>
+      <li><b>Service without removal.</b> Lubrication and routine adjustment should be possible with the guard in place, otherwise the guard will be removed.</li>
+      <li><b>Robust and maintained.</b> Guards are strong enough for the duty, inspected, and repaired at once when damaged. A broken guard is worse than none, because it gives false confidence.</li>
+      <li><b>Guarding is not the first choice.</b> The order is to eliminate the hazard by design, then to guard it, then to warn, then to train — guarding protects the residual risk.</li>
+    </ol>
+
+    <h3>Types of guards and devices</h3>
+    <ol class="pts">
+      <li><b>Fixed guard.</b> A permanent barrier over the hazard, needing a tool to remove. Best where access is not needed during operation — belt drives, flywheels, gear trains.</li>
+      <li><b>Interlocked guard.</b> A guard with a switch that stops the machine, or prevents it starting, when the guard is opened. Used where the operator must reach in between cycles.</li>
+      <li><b>Adjustable and self-adjusting guard.</b> Set to the size of the stock, or moved by the stock itself, so the opening stays small. Used on band saws, circular saws and drills with varying work.</li>
+      <li><b>Distance guard.</b> A physical barrier or a fixed reach distance that keeps the body away from the hazard without covering it — a perimeter fence around a robot cell.</li>
+      <li><b>Photoelectric or presence-sensing device.</b> A light curtain or a pressure mat that stops the machine when a person enters the danger zone. Suits large or awkward access points, but must fail safe.</li>
+      <li><b>Two-hand control.</b> Both hands are occupied on buttons away from the hazard, so neither can be in the die. Standard on presses; needs anti-tie-down and anti-repeat logic.</li>
+      <li><b>Trip device and restraint.</b> A mechanical or electronic trip stops the machine when a body part crosses a line; a restraint physically holds the operator's hand back. Both are used on high-speed presses.</li>
+      <li><b>Suitability.</b> Fixed for permanent drives, interlocked where access is routine, adjustable for varying stock, light curtain for large openings, two-hand control for press work — the guard is chosen from the access pattern, not from habit.</li>
+      <li><b>Maintenance and training.</b> Guards are checked at each shift, damaged ones replaced, and only trained and authorised operators run the machine. Lockout is used for any maintenance inside the guard.</li>
+    </ol>
+
+    <h3>Keywords to hold</h3>
+    <ul class="kw">
+      <li class="k">point of operation</li><li>nip point · rotating parts</li><li class="k">fixed</li><li class="k">interlocked</li>
+      <li>adjustable · self-adjusting</li><li>distance guard</li><li class="k">photoelectric · light curtain</li>
+      <li class="k">two-hand control</li><li>trip device · restraint</li><li>fail safe</li>
+      <li>tool-removable</li><li>no new hazard</li><li>lockout during maintenance</li>
+    </ul>
+    <div class="key"><span class="lbl">Answer order</span><p>Principles first (six lines) → then the types, each with one line of where it suits → sketch two or three (fixed, interlocked, light curtain) → close with inspection, training and lockout.</p></div>
+  </section>
+
+  <section class="q" id="q4">
+    <div class="q-head"><span class="q-num">04</span><h2>Grinding hazards</h2></div>
+    <div class="meta"><span class="chip">2 of 4 years</span><span class="chip">6 marks</span><span class="chip">Pairs with welding</span></div>
+    <p class="lead">Question as asked: “Potential hazards associated with grinding operations” / bundled with gas welding in the 2025 ten-mark question.</p>
+
+    <h3>The answer</h3>
+    <ol class="pts">
+      <li><b>Wheel burst.</b> An abrasive wheel runs at high peripheral speed; if it is cracked, over-speeded or wrongly mounted it can break and throw fragments with the force of a bullet. The guard, the speed check and the ring test exist for this one hazard.</li>
+      <li><b>Flying particles.</b> Grit, metal and sparks leave the wheel at speed and injure the eyes and face. A wheel guard plus goggles or a face shield, and screens around the bay, are the control.</li>
+      <li><b>Contact with the rotating wheel.</b> Abrasion, burns, and — with gloves, sleeves or loose clothing — entanglement and drawing the hand into the machine. Gloves are not worn near a rotating wheel for this reason.</li>
+      <li><b>Dust and fume.</b> Grinding produces fine metal and abrasive dust; some materials add silica, lead or beryllium. Local exhaust ventilation at the wheel and a respirator where needed are the control.</li>
+      <li><b>Sparks and fire.</b> A stream of sparks is a stream of ignition sources; they travel far and settle in ducts. Combustibles are cleared, a fire watch is posted and the work area is wetted or screened.</li>
+      <li><b>Noise and vibration.</b> Grinding is one of the loudest shop-floor operations and one of the strongest sources of hand-arm vibration, so hearing protection and anti-vibration gloves with job rotation are needed.</li>
+      <li><b>Wrong wheel or wrong speed.</b> Fitting a wheel rated below the machine's speed, or using a cutting wheel for side grinding, is a common and fatal error. The rated speed is marked on the wheel and checked against the machine.</li>
+      <li><b>Mounting errors.</b> Over-tightening the flange, using damaged or mismatched flanges, or omitting the blotter can crack the wheel. Only a trained, authorised person mounts a wheel.</li>
+      <li><b>Guard and rest settings.</b> The guard covers the wheel except the working face, the work rest is set close to the wheel (about 3 mm) and the tongue guard gap is kept small, so the work cannot be drawn in.</li>
+      <li><b>Bench and pedestal wheels.</b> Secured to the floor or bench, with the opening kept adjusted as the wheel wears, and a transparent shield in front. A free-standing grinder is a machine that walks.</li>
+      <li><b>Inspection and the ring test.</b> Before mounting, a clean wheel is tapped and should ring clear; a dull thud means a crack. Wheels are stored dry and flat, not on a damp floor.</li>
+      <li><b>Housekeeping and PPE.</b> The area is kept clear of combustible dust, the operator wears goggles, face shield, hearing protection and a dust mask, and never grinds on the side of a cutting wheel.</li>
+    </ol>
+
+    <h3>Keywords to hold</h3>
+    <ul class="kw">
+      <li class="k">wheel burst</li><li class="k">ring test</li><li>rated speed vs machine speed</li>
+      <li>flying particles</li><li>entanglement — no gloves</li><li class="k">dust → LEV</li>
+      <li>sparks → fire watch</li><li>noise · HAV</li><li class="k">work rest ≈ 3 mm</li>
+      <li>tongue guard</li><li>trained mounting</li><li>guard covers the wheel</li>
+    </ul>
+    <div class="warn"><span class="lbl">Marking trap</span><p>Do not answer grinding with welding content. The distinguishing marks are the wheel burst, the ring test, the rated speed and the work-rest gap — write those by name.</p></div>
+  </section>
+
+  <section class="q" id="q5">
+    <div class="q-head"><span class="q-num">05</span><h2>Wire rope defects</h2></div>
+    <div class="meta"><span class="chip hot">14 marks in 2025</span><span class="chip">2022 · 2025</span><span class="chip">Learn all seven</span></div>
+    <p class="lead">Question as asked: “Potential hazards with wire rope” (Part A) / “Illustrate the seven defects of wire ropes” (14).</p>
+
+    <h3>The seven defects</h3>
+    <ol class="pts">
+      <li><b>Broken wires.</b> Individual wires break from fatigue, bending over sheaves or abrasion, and the ends stand out from the rope. The count in one lay length or one strand is the standard discard measure — the rope is removed once the limit is reached.</li>
+      <li><b>Reduction in diameter.</b> Wear, broken outer wires and a stretched core make the rope thinner. A measurable loss of diameter, typically beyond about 10%, means the rope has lost its strength and is discarded.</li>
+      <li><b>Corrosion.</b> Rust between the strands and inside the core reduces the metallic area and hides broken wires. It shows as pitting, discolouration and stiffness, and it is worst where the rope is stored damp or used in a corrosive atmosphere.</li>
+      <li><b>Kinking and bird-caging.</b> A kink is a permanent loop from a slack or wrongly handled rope; bird-caging is the outer strands opening away from the core. Both distort the lay and make the rope unserviceable, and neither can be straightened out.</li>
+      <li><b>Crushing and flattening.</b> The rope is pressed flat or the strands are jammed by a bad drum winding, a heavy load or a shock load. A crushed rope has a distorted section that will fail at the next bend.</li>
+      <li><b>Broken strand or popped core.</b> A whole strand has parted, or the fibre or steel core has broken and come through the outer layer. Either is an immediate discard, whatever the wire count says.</li>
+      <li><b>Heat damage and electrical arcing.</b> Welding spatter, a hot surface or an arc strike changes the colour of the wires and destroys their temper. A rope with heat discolouration is scrapped, not re-rated.</li>
+    </ol>
+
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Defect</th><th>How you spot it</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><th>Broken wires</th><td>Wire ends standing out of the lay</td><td>Lost strength, hand injury</td></tr>
+          <tr><th>Diameter reduction</th><td>Measure at fixed points</td><td>Stretch and wear, reduced safety factor</td></tr>
+          <tr><th>Corrosion</th><td>Rust, pitting, stiffness</td><td>Hidden breaks, internal wear</td></tr>
+          <tr><th>Kink / bird-cage</th><td>Permanent loop, opened strands</td><td>Distorted lay, uneven loading</td></tr>
+          <tr><th>Crushing / flattening</th><td>Flat spots, jammed strands</td><td>Failure at the next bend</td></tr>
+          <tr><th>Broken strand / core</th><td>Parted strand, core protruding</td><td>Immediate discard</td></tr>
+          <tr><th>Heat / arc damage</th><td>Discolouration, brittleness</td><td>Lost temper and strength</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="swipe">Swipe the table →</p>
+
+    <h3>Keywords to hold</h3>
+    <ul class="kw">
+      <li class="k">broken wires</li><li class="k">diameter reduction</li><li class="k">corrosion</li>
+      <li class="k">kink · bird-cage</li><li class="k">crushing · flattening</li><li class="k">broken strand · popped core</li>
+      <li class="k">heat / arc damage</li><li>lay length</li><li>discard criteria</li>
+      <li>thimble · clamp · splice</li><li>inspection before every lift</li>
+    </ul>
+    <div class="key"><span class="lbl">Answer order</span><p>Name the seven in order, one bullet each with what it looks like and why it is unsafe, then a short closing line on inspection and discard criteria. If the paper says “illustrate”, sketch the kink, the bird-cage and the broken strand — those three draw easily.</p></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="sig">Source</p>
+    <p>Industrial Safety Engineering — Module IV question-by-question history (2022–2025) as listed in your notes. Answers set in the same style: 10–12 bullet points, 2–3 sentences each, keywords kept separate.</p>
+    <p class="sig" style="margin-top:18px">Made 30 November 2026 · Retro Notes</p>
+  </div>
+</footer>
+
+</body>
+</html>
